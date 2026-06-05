@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1a1a1a">
+<title>Gold 100g Tracker</title>
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Gold%20KG%20Tracker%22%2C%22short_name%22%3A%22Gold%20Tracker%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%231a1a1a%22%2C%22theme_color%22%3A%22%231a1a1a%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%253D%2522http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2522%2520viewBox%253D%25220%25200%2520192%2520192%2522%253E%253Crect%2520width%253D%2522192%2522%2520height%253D%2522192%2522%2520rx%253D%252238%2522%2520fill%253D%2522%2523caa53d%2522%252F%253E%253Ctext%2520x%253D%252296%2522%2520y%253D%2522128%2522%2520font-size%253D%252296%2522%2520text-anchor%253D%2522middle%2522%2520font-family%253D%2522Arial%2522%2520fill%253D%2522%2523fff%2522%253EAu%253C%252Ftext%253E%253C%252Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%22%7D%5D%7D">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='38' fill='%23caa53d'/%3E%3Ctext x='96' y='128' font-size='96' text-anchor='middle' font-family='Arial' fill='%23fff'%3EAu%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f5f4ef; --surface:#ffffff; --surface2:#eceae2; --line:#dcdad0;
+    --text:#1c1c1a; --muted:#6a6963; --hint:#9a988f;
+    --gold:#caa53d; --green:#1d8e6a; --greenbg:#e1f3ec; --red:#c0392b; --redbg:#fbe9e7;
+    --amber:#b8860b; --amberbg:#faf0d8; --blue:#1f6fb5;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1a1a18; --surface:#26261f; --surface2:#2f2f27; --line:#3a3a30;
+      --text:#f0efe8; --muted:#a8a69c; --hint:#75736a;
+      --greenbg:#143028; --redbg:#3a1c18; --amberbg:#332a14;
+    }
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  body{margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.5; padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);}
+  .wrap{max-width:560px; margin:0 auto; padding:16px;}
+  h1{font-size:20px; font-weight:600; margin:0; display:flex; align-items:center; gap:8px;}
+  h1 .dot{width:26px; height:26px; border-radius:7px; background:var(--gold); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700;}
+  .lab{font-size:11px; letter-spacing:.05em; color:var(--hint); margin:18px 0 6px; text-transform:uppercase;}
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px;}
+  .soft{background:var(--surface2); border-radius:12px; padding:14px;}
+  .links{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;}
+  .lk{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:10px;
+    text-decoration:none; color:var(--text); display:flex; flex-direction:column; gap:2px;}
+  .lk b{font-size:13px; font-weight:600;} .lk span{font-size:11px; color:var(--muted);}
+  .lk .ext{font-size:11px; color:var(--blue); margin-top:2px;}
+  .row{display:grid; gap:10px;} .r3{grid-template-columns:1fr 1fr 1fr;} .r2{grid-template-columns:1fr 1fr;}
+  label{font-size:11px; color:var(--muted); display:block; margin-bottom:4px;}
+  label.g{color:var(--green);} label.r{color:var(--red);}
+  input{width:100%; height:40px; border:1px solid var(--line); border-radius:9px; background:var(--surface);
+    color:var(--text); font-size:15px; padding:0 10px; outline:none;}
+  input:focus{border-color:var(--gold);}
+  button{height:42px; border:none; border-radius:9px; background:var(--gold); color:#fff;
+    font-size:14px; font-weight:600; padding:0 16px; cursor:pointer;}
+  button.ghost{background:transparent; border:1px solid var(--line); color:var(--muted); height:30px; font-size:12px; font-weight:500; padding:0 10px;}
+  .verdict{border-radius:12px; padding:14px; display:flex; align-items:center; gap:12px; margin-top:14px;}
+  .verdict .ic{font-size:26px; line-height:1;}
+  .verdict b{font-size:17px; display:block;} .verdict small{font-size:12px;}
+  .stats{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:14px;}
+  .stat{background:var(--surface2); border-radius:10px; padding:12px;}
+  .stat .k{font-size:11px; color:var(--muted);} .stat .v{font-size:20px; font-weight:600; margin-top:2px;}
+  .pcol{border:1px solid var(--line); border-radius:10px; padding:12px;}
+  .pcol .h{font-size:12px; color:var(--muted); margin-bottom:6px; font-weight:500;}
+  .pcol .t{font-size:11px; color:var(--hint);} .pcol .val{font-size:15px; font-weight:600; margin:0 0 6px;}
+  .pcol .prof{font-size:20px; font-weight:700;}
+  .note{font-size:12px; color:var(--hint); text-align:center; padding:8px 0;}
+  .disc{font-size:11px; color:var(--hint); margin-top:18px; line-height:1.5;}
+  canvas{width:100%;}
+  .head-row{display:flex; align-items:center; justify-content:space-between;}
+  .bandbox{height:40px; border:1px solid var(--line); border-radius:9px; background:var(--surface);
+    display:flex; align-items:center; padding:0 10px; font-size:16px; font-weight:600;}
+  .bandnote{font-size:11px; color:var(--hint); margin-top:8px; line-height:1.4;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1><span class="dot">Au</span> Gold 100g tracker</h1>
+
+  <div class="lab">Check today's rate — tap to open</div>
+  <div class="links">
+    <a class="lk" href="https://www.bullionstar.com/buy/product/gold-bullionstar-100g" target="_blank" rel="noopener"><b>BullionStar</b><span>100g bar price</span><span class="ext">Open ↗</span></a>
+    <a class="lk" href="https://www.uobgroup.com/online-rates/gold-and-silver-prices.page" target="_blank" rel="noopener"><b>UOB</b><span>Bank buy/sell</span><span class="ext">Open ↗</span></a>
+    <a class="lk" href="https://www.silverbullion.com.sg/prices" target="_blank" rel="noopener"><b>Silver Bullion</b><span>Spot & charts</span><span class="ext">Open ↗</span></a>
+  </div>
+
+  <div class="lab">Reference bands — auto from last 7 days (SGD / 100g)</div>
+  <div class="soft">
+    <div class="row r3">
+      <div><label class="g">Best buy ≤</label><div class="bandbox" id="showBest">—</div></div>
+      <div><label>Fair</label><div class="bandbox" id="showFair">—</div></div>
+      <div><label class="r">Expensive ≥</label><div class="bandbox" id="showExp">—</div></div>
+    </div>
+    <div class="bandnote" id="bandNote">Log a few daily prices to build your bands.</div>
+    <div id="manualWrap" style="margin-top:12px; display:none;">
+      <div class="bandnote" style="margin-bottom:8px;">Not enough history yet — using your manual fallback bands:</div>
+      <div class="row r3">
+        <div><label class="g">Best buy ≤</label><input type="number" id="bandBest" value="18000" step="50"></div>
+        <div><label>Fair</label><input type="number" id="bandFair" value="18800" step="50"></div>
+        <div><label class="r">Expensive ≥</label><input type="number" id="bandExp" value="19200" step="50"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lab">Enter today's quotes (SGD / 100g)</div>
+  <div class="card">
+    <div class="row r2" style="margin-bottom:10px;">
+      <div><label>Dealer buys at (you sell)</label><input type="number" id="sellPrice" placeholder="18600" step="10"></div>
+      <div><label>Dealer sells at (you buy)</label><input type="number" id="buyPrice" placeholder="19000" step="10"></div>
+    </div>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <input type="date" id="entryDate" style="flex:1;">
+      <button id="addBtn">+ Save</button>
+    </div>
+  </div>
+
+  <div id="verdict"></div>
+
+  <div class="stats">
+    <div class="stat"><div class="k">Spread / 100g</div><div class="v" id="spreadVal">—</div></div>
+    <div class="stat"><div class="k">Spread %</div><div class="v" id="spreadPct">—</div></div>
+    <div class="stat"><div class="k">Entries</div><div class="v" id="countVal">0</div></div>
+  </div>
+
+  <div class="lab">Your holdings — profit if you sell today</div>
+  <div class="card">
+    <div class="row r2" style="margin-bottom:12px;">
+      <div><label>Bars held (× 100g)</label><input type="number" id="kgHeld" placeholder="5" step="1"></div>
+      <div><label>Avg price you paid / 100g</label><input type="number" id="avgPaid" placeholder="18500" step="10"></div>
+    </div>
+    <div class="stat" style="margin-bottom:12px;"><div class="k">Cost basis (what you paid)</div><div class="v" id="costBasis">—</div></div>
+    <div class="row r2">
+      <div class="pcol">
+        <div class="h">✓ Realistic (dealer buy)</div>
+        <div class="t">Sell value</div><div class="val" id="realValue">—</div>
+        <div class="t">Profit</div><div class="prof" id="realProfit">—</div>
+      </div>
+      <div class="pcol">
+        <div class="h">↗ Optimistic (sell price)</div>
+        <div class="t">Sell value</div><div class="val" id="optValue">—</div>
+        <div class="t">Profit</div><div class="prof" id="optProfit">—</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lab head-row" style="margin-bottom:0;">
+    <span>Price history</span>
+    <button class="ghost" id="clearBtn">Clear all</button>
+  </div>
+  <div style="position:relative; height:260px; margin-top:8px;">
+    <canvas id="histChart"></canvas>
+  </div>
+  <div class="note" id="emptyNote">No entries yet — save one above to start your history.</div>
+
+  <div class="disc">
+    Bands auto-adjust from your last 7 logged days (lowest/highest you-buy price, midpoint = fair) once you have 3+ entries; until then they use your manual fallback. Bands are a decision aid, not financial advice. The realistic profit uses the dealer's buy-back price (what you'd actually get after the spread). Note UOB requires an account to buy or sell back gold. Your data is stored only on this device.
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+(function(){
+  var KEY='sg_gold_kg_history_v1';
+  var chart=null;
+  var dark=window.matchMedia('(prefers-color-scheme: dark)').matches;
+  function todayStr(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  document.getElementById('entryDate').value=todayStr();
+
+  function load(){ try{ var s=localStorage.getItem(KEY); return s?JSON.parse(s):[]; }catch(e){ return []; } }
+  function save(a){ try{ localStorage.setItem(KEY, JSON.stringify(a)); }catch(e){} }
+
+  function money(n){ return n==null||isNaN(n)?'—':'$'+Math.round(n).toLocaleString(); }
+  function signed(n){ if(n==null||isNaN(n)) return '—'; return (n<0?'-':'+')+'$'+Math.abs(Math.round(n)).toLocaleString(); }
+
+  function classify(p,best,fair,exp){
+    if(p==null||isNaN(p)) return null;
+    if(p<=best) return {label:'Best buy', c:'green', bg:'greenbg', ic:'▼', msg:'At or below the recent low — strong entry.'};
+    if(p>=exp) return {label:'Expensive', c:'red', bg:'redbg', ic:'▲', msg:'At or above the recent high — caution, consider waiting.'};
+    var lowMid=best+(fair-best)*0.5;
+    if(p<=lowMid) return {label:'Good', c:'green', bg:'greenbg', ic:'↘', msg:'Below the midpoint — a decent entry.'};
+    return {label:'Fair', c:'amber', bg:'amberbg', ic:'—', msg:'Around the midpoint — neither cheap nor dear.'};
+  }
+  function cssv(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+
+  function computeBands(){
+    var data=load();
+    var prices=data.map(function(d){return d.buy;}).filter(function(v){return v!=null && !isNaN(v);});
+    var recent=prices.slice(-7);
+    var manualWrap=document.getElementById('manualWrap');
+    var note=document.getElementById('bandNote');
+    var best, fair, exp, auto=false;
+
+    if(recent.length>=3){
+      auto=true;
+      var lo=Math.min.apply(null,recent), hi=Math.max.apply(null,recent);
+      if(lo===hi){ hi=lo+1; }
+      best=lo; exp=hi; fair=(lo+hi)/2;
+      manualWrap.style.display='none';
+      var span = recent.length>=7 ? 'last 7 entries' : ('last '+recent.length+' entries');
+      note.textContent='Auto-set from your '+span+'. Best buy = lowest you-buy price, expensive = highest, fair = midpoint.';
+    } else {
+      auto=false;
+      best=parseFloat(document.getElementById('bandBest').value);
+      fair=parseFloat(document.getElementById('bandFair').value);
+      exp=parseFloat(document.getElementById('bandExp').value);
+      manualWrap.style.display='block';
+      note.textContent='Need 3+ logged days to auto-calculate. You have '+recent.length+'. Using manual fallback below for now.';
+    }
+
+    document.getElementById('showBest').textContent=isNaN(best)?'—':money(best);
+    document.getElementById('showFair').textContent=isNaN(fair)?'—':money(fair);
+    document.getElementById('showExp').textContent=isNaN(exp)?'—':money(exp);
+    return {best:best, fair:fair, exp:exp, auto:auto};
+  }
+
+  function render(){
+    var buy=parseFloat(buyPrice.value), sell=parseFloat(sellPrice.value);
+    var b=computeBands();
+    var best=b.best, fair=b.fair, exp=b.exp;
+    var box=document.getElementById('verdict');
+    var c=(!isNaN(buy)&&!isNaN(best)&&!isNaN(fair)&&!isNaN(exp))?classify(buy,best,fair,exp):null;
+    if(c){
+      box.innerHTML='<div class="verdict" style="background:var(--'+c.bg+');">'+
+        '<div class="ic" style="color:var(--'+c.c+');">'+c.ic+'</div>'+
+        '<div style="color:var(--'+c.c+');"><b>'+c.label+' — '+money(buy)+'/100g</b><small>'+c.msg+'</small></div></div>';
+    } else box.innerHTML='';
+
+    if(!isNaN(buy)&&!isNaN(sell)){ var sp=buy-sell; spreadVal.textContent=money(sp); spreadPct.textContent=(sp/buy*100).toFixed(2)+'%'; }
+    else { spreadVal.textContent='—'; spreadPct.textContent='—'; }
+
+    var kg=parseFloat(kgHeld.value), paid=parseFloat(avgPaid.value);
+    if(!isNaN(kg)&&!isNaN(paid)){
+      var basis=kg*paid; costBasis.textContent=money(basis);
+      if(!isNaN(sell)){ var rv=kg*sell; realValue.textContent=money(rv); var rp=rv-basis; realProfit.textContent=signed(rp); realProfit.style.color='var(--'+(rp>=0?'green':'red')+')'; }
+      else { realValue.textContent='—'; realProfit.textContent='—'; realProfit.style.color='var(--text)'; }
+      if(!isNaN(buy)){ var ov=kg*buy; optValue.textContent=money(ov); var op=ov-basis; optProfit.textContent=signed(op); optProfit.style.color='var(--'+(op>=0?'green':'red')+')'; }
+      else { optValue.textContent='—'; optProfit.textContent='—'; optProfit.style.color='var(--text)'; }
+    } else {
+      costBasis.textContent='—'; realValue.textContent='—'; realProfit.textContent='—'; optValue.textContent='—'; optProfit.textContent='—';
+      realProfit.style.color=optProfit.style.color='var(--text)';
+    }
+  }
+
+  function drawChart(data){
+    var ctx=document.getElementById('histChart');
+    if(chart) chart.destroy();
+    if(!data.length) return;
+    var grid=dark?'rgba(255,255,255,.08)':'rgba(0,0,0,.07)';
+    var tick=cssv('--muted');
+    chart=new Chart(ctx,{ type:'line',
+      data:{ labels:data.map(function(d){return d.date.slice(5);}), datasets:[
+        {label:'You buy', data:data.map(function(d){return d.buy;}), borderColor:'#d85a30', backgroundColor:'#d85a30', borderWidth:2, tension:.2, pointRadius:3},
+        {label:'You sell', data:data.map(function(d){return d.sell;}), borderColor:'#1d8e6a', backgroundColor:'#1d8e6a', borderWidth:2, tension:.2, pointRadius:3, borderDash:[6,4]}
+      ]},
+      options:{ responsive:true, maintainAspectRatio:false,
+        plugins:{legend:{display:true, labels:{color:tick, boxWidth:12, font:{size:11}}}},
+        scales:{ x:{grid:{color:grid}, ticks:{color:tick, font:{size:10}}},
+                 y:{grid:{color:grid}, ticks:{color:tick, font:{size:10}, callback:function(v){return '$'+Math.round(v/1000)+'k';}}} } }
+    });
+  }
+
+  function refresh(){
+    var data=load();
+    countVal.textContent=data.length;
+    emptyNote.style.display=data.length?'none':'block';
+    drawChart(data); render();
+  }
+
+  ['buyPrice','sellPrice','bandBest','bandFair','bandExp','kgHeld','avgPaid'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', render);
+  });
+
+  document.getElementById('addBtn').addEventListener('click', function(){
+    var buy=parseFloat(buyPrice.value), sell=parseFloat(sellPrice.value);
+    var date=entryDate.value||todayStr();
+    if(isNaN(buy)&&isNaN(sell)) return;
+    var data=load();
+    data=data.filter(function(d){return d.date!==date;});
+    data.push({date:date, buy:isNaN(buy)?null:buy, sell:isNaN(sell)?null:sell});
+    data.sort(function(a,b){return a.date<b.date?-1:1;});
+    save(data); refresh();
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', function(){
+    if(confirm('Clear all saved price history?')){ save([]); refresh(); }
+  });
+
+  refresh();
+
+  if('serviceWorker' in navigator){
+    var sw='self.addEventListener("install",function(e){self.skipWaiting()});self.addEventListener("fetch",function(e){e.respondWith(fetch(e.request).catch(function(){return caches.match(e.request)}))});';
+    var blob=new Blob([sw],{type:'text/javascript'});
+    navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(function(){});
+  }
+})();
+</script>
+</body>
+</html>
